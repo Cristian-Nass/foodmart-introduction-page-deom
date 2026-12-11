@@ -1,0 +1,85 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  --color-ink-950: #0d0f14;
+  --color-ink-900: #151821;
+  --color-ink-800: #20242f;
+  --color-ink-700: #343a48;
+  --color-ink-500: #6b7280;
+  --color-ink-400: #9097a3;
+  --color-ink-200: #dfe1e6;
+  --color-ink-100: #eef0f3;
+
+  --color-cream-50: #fffbf6;
+  --color-cream-100: #fdf4ea;
+  --color-cream-200: #f8e6d3;
+
+  --color-brand-50: #fff3ee;
+  --color-brand-100: #ffe2d6;
+  --color-brand-200: #ffc2a8;
+  --color-brand-400: #fb7a4f;
+  --color-brand-500: #f2552c;
+  --color-brand-600: #dc3f17;
+  --color-brand-700: #b73113;
+
+  --color-herb-100: #dcf3e4;
+  --color-herb-500: #22a35a;
+  --color-herb-600: #178548;
+
+  --color-saffron-100: #fff1c7;
+  --color-saffron-400: #fbbf24;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-cream-50 font-sans text-ink-900;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    @apply bg-brand-200 text-ink-950;
+  }
+}
+
+/* Scroll-reveal: elements fade up once they enter the viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgb(13 15 20 / 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+.bg-dots-light {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-float, .animate-float-slow { animation: none; }
+}
