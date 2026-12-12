@@ -4,7 +4,7 @@ import { Button, Container, Reveal } from '../components/ui'
 export function ContactBand() {
   return (
     <Container>
-      <Reveal className="relative overflow-hidden rounded-3xl bg-[#2c4f19] px-8 py-12 sm:px-14 sm:py-14">
+      <Reveal className="relative overflow-hidden rounded-3xl bg-brand-500 px-8 py-12 sm:px-14 sm:py-14">
         <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="flex items-start gap-5">
             <span className="hidden size-14 shrink-0 place-items-center rounded-2xl bg-accent-500 text-white sm:grid">
@@ -13,7 +13,7 @@ export function ContactBand() {
             <div>
               <p className="text-sm font-semibold tracking-wider text-accent-200 uppercase">Get in touch</p>
               <p className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">Want to hear more?</p>
-              <p className="mt-2 text-[#c9d8bf]">We'll show you how FoodMart can work for your restaurant.</p>
+              <p className="mt-2 text-brand-100">We'll show you how FoodMart can work for your restaurant.</p>
             </div>
           </div>
           <Button href="#contact" className="shrink-0">

@@ -103,7 +103,7 @@ export function Pricing() {
                 className={cn(
                   'relative flex flex-col rounded-3xl p-7',
                   plan.highlight
-                    ? 'bg-[#2c4f19] text-white shadow-[0_30px_60px_-20px_rgb(44_79_25/0.5)] xl:-my-4 xl:py-11'
+                    ? 'bg-brand-500 text-white shadow-[0_30px_60px_-20px_rgb(38_131_79/0.5)] xl:-my-4 xl:py-11'
                     : 'bg-white ring-1 ring-ink-200',
                 )}
               >
@@ -114,25 +114,25 @@ export function Pricing() {
                 )}
 
                 <h3 className={cn('font-display text-xl font-semibold', plan.highlight ? 'text-white' : 'text-ink-950')}>{plan.name}</h3>
-                <p className={cn('mt-1.5 text-sm', plan.highlight ? 'text-ink-400' : 'text-ink-500')}>{plan.description}</p>
+                <p className={cn('mt-1.5 text-sm', plan.highlight ? 'text-brand-100' : 'text-ink-500')}>{plan.description}</p>
 
                 <div className="mt-7 flex h-14 items-end gap-2">
                   {showCommission ? (
                     <>
                       <span className="font-display text-5xl font-bold tracking-tight">{plan.commission}%</span>
-                      <span className={cn('pb-1.5 text-sm', plan.highlight ? 'text-ink-400' : 'text-ink-500')}>per order</span>
+                      <span className={cn('pb-1.5 text-sm', plan.highlight ? 'text-brand-100' : 'text-ink-500')}>per order</span>
                     </>
                   ) : (
                     <>
                       <span className="font-display text-5xl font-bold tracking-tight">${plan.price}</span>
-                      <span className={cn('pb-1.5 text-sm', plan.highlight ? 'text-ink-400' : 'text-ink-500')}>
+                      <span className={cn('pb-1.5 text-sm', plan.highlight ? 'text-brand-100' : 'text-ink-500')}>
                         / month
                         <span className="ml-2 line-through opacity-70">${plan.oldPrice}</span>
                       </span>
                     </>
                   )}
                 </div>
-                <p className={cn('mt-2 h-5 text-xs', plan.highlight ? 'text-ink-400' : 'text-ink-500')}>
+                <p className={cn('mt-2 h-5 text-xs', plan.highlight ? 'text-brand-100' : 'text-ink-500')}>
                   {plan.commission === null
                     ? 'Fixed price, no commission'
                     : showCommission
@@ -151,15 +151,15 @@ export function Pricing() {
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
 
-                <div className={cn('mt-7 border-t pt-6', plan.highlight ? 'border-white/10' : 'border-ink-100')}>
+                <div className={cn('mt-7 border-t pt-6', plan.highlight ? 'border-white/20' : 'border-ink-100')}>
                   {plan.lead && (
-                    <p className={cn('mb-3 text-sm font-semibold', plan.highlight ? 'text-accent-400' : 'text-brand-600')}>{plan.lead}</p>
+                    <p className={cn('mb-3 text-sm font-semibold', plan.highlight ? 'text-accent-100' : 'text-brand-600')}>{plan.lead}</p>
                   )}
                   <ul className="space-y-3 text-sm">
                     {plan.includes.map((f) => (
                       <li key={f} className="flex gap-3">
-                        <Check className={cn('mt-0.5 size-4 shrink-0', plan.highlight ? 'text-brand-400' : 'text-brand-500')} strokeWidth={2.5} />
-                        <span className={plan.highlight ? 'text-ink-200' : 'text-ink-700'}>{f}</span>
+                        <Check className={cn('mt-0.5 size-4 shrink-0', plan.highlight ? 'text-white' : 'text-brand-500')} strokeWidth={2.5} />
+                        <span className={plan.highlight ? 'text-white' : 'text-ink-700'}>{f}</span>
                       </li>
                     ))}
                     {plan.excludes?.map((f) => (
