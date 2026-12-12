@@ -144,7 +144,7 @@ export function Pricing() {
                   href="#contact"
                   className={cn(
                     'group mt-7 inline-flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition-colors',
-                    plan.highlight ? 'bg-accent-500 text-white hover:bg-accent-600' : 'bg-cream-100 text-ink-950 hover:bg-cream-200',
+                    plan.highlight ? 'bg-[#1c4536] text-white hover:bg-[#153429]' : 'bg-cream-100 text-ink-950 hover:bg-cream-200',
                   )}
                 >
                   Choose {plan.name}

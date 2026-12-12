@@ -16,7 +16,7 @@ export function ContactBand() {
               <p className="mt-2 text-brand-100">We'll show you how FoodMart can work for your restaurant.</p>
             </div>
           </div>
-          <Button href="#contact" className="shrink-0">
+          <Button href="#contact" variant="forest" className="shrink-0">
             Contact us
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Button>

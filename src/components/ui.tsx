@@ -89,7 +89,7 @@ export function SectionHeading({
 type ButtonProps = {
   href: string
   children: ReactNode
-  variant?: 'primary' | 'secondary' | 'dark' | 'ghost-light'
+  variant?: 'primary' | 'secondary' | 'dark' | 'forest' | 'ghost-light'
   className?: string
 }
 
@@ -99,6 +99,7 @@ export function Button({ href, children, variant = 'primary', className }: Butto
       'bg-accent-500 text-white shadow-[0_8px_24px_-8px_rgb(242_85_44/0.6)] hover:bg-accent-600 hover:shadow-[0_12px_28px_-8px_rgb(242_85_44/0.7)]',
     secondary: 'bg-white text-ink-900 ring-1 ring-ink-200 hover:ring-ink-400 hover:bg-cream-50',
     dark: 'bg-ink-950 text-white hover:bg-ink-800',
+    forest: 'bg-[#1c4536] text-white shadow-[0_8px_24px_-8px_rgb(28_69_54/0.6)] hover:bg-[#153429]',
     'ghost-light': 'bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15',
   }[variant]
 
