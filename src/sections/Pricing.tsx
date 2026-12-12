@@ -103,7 +103,7 @@ export function Pricing() {
                 className={cn(
                   'relative flex flex-col rounded-3xl p-7',
                   plan.highlight
-                    ? 'bg-[#111a0c] text-white shadow-[0_30px_60px_-20px_rgb(17_26_12/0.5)] xl:-my-4 xl:py-11'
+                    ? 'bg-[#2c4f19] text-white shadow-[0_30px_60px_-20px_rgb(44_79_25/0.5)] xl:-my-4 xl:py-11'
                     : 'bg-white ring-1 ring-ink-200',
                 )}
               >
