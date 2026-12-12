@@ -19,17 +19,22 @@
   --color-cream-100: #fdf4ea;
   --color-cream-200: #f8e6d3;
 
-  --color-brand-50: #fff3ee;
-  --color-brand-100: #ffe2d6;
-  --color-brand-200: #ffc2a8;
-  --color-brand-400: #fb7a4f;
-  --color-brand-500: #f2552c;
-  --color-brand-600: #dc3f17;
-  --color-brand-700: #b73113;
+  --color-brand-50: #eef7f1;
+  --color-brand-100: #d5ecde;
+  --color-brand-200: #acd8bd;
+  --color-brand-400: #47a872;
+  --color-brand-500: #26834f;
+  --color-brand-600: #1d6c40;
+  --color-brand-700: #175634;
 
-  --color-herb-100: #dcf3e4;
-  --color-herb-500: #22a35a;
-  --color-herb-600: #178548;
+  --color-accent-50: #fff3ee;
+  --color-accent-100: #ffe2d6;
+  --color-accent-200: #ffc2a8;
+  --color-accent-400: #fb7a4f;
+  --color-accent-500: #f2552c;
+  --color-accent-600: #dc3f17;
+  --color-accent-700: #b73113;
+
 
   --color-saffron-100: #fff1c7;
   --color-saffron-400: #fbbf24;
@@ -53,7 +58,7 @@
     font-feature-settings: 'cv11', 'ss01';
   }
   ::selection {
-    @apply bg-brand-200 text-ink-950;
+    @apply bg-accent-200 text-ink-950;
   }
 }
 
@@ -69,14 +74,6 @@
   transform: none;
 }
 
-.bg-dots {
-  background-image: radial-gradient(circle at 1px 1px, rgb(13 15 20 / 0.07) 1px, transparent 0);
-  background-size: 22px 22px;
-}
-.bg-dots-light {
-  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0);
-  background-size: 22px 22px;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

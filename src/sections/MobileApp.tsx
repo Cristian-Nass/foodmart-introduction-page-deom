@@ -12,8 +12,7 @@ const points = [
 
 export function MobileApp() {
   return (
-    <section className="relative overflow-hidden bg-cream-100 py-24 sm:py-32">
-      <div className="bg-dots pointer-events-none absolute inset-0 opacity-60" />
+    <section className="relative overflow-hidden bg-[#1c2a15] py-24 sm:py-32">
       <Container className="relative grid items-center gap-16 lg:grid-cols-2">
         <Reveal className="relative order-last pb-16 lg:order-first lg:pr-10">
           <BrowserMockup />
@@ -28,6 +27,7 @@ export function MobileApp() {
 
         <div>
           <SectionHeading
+            tone="dark"
             align="left"
             eyebrow="Your brand, your app"
             title="Your own mobile application"
@@ -36,12 +36,12 @@ export function MobileApp() {
           <ul className="mt-10 space-y-5">
             {points.map(({ icon: Icon, title, text }, i) => (
               <Reveal as="li" key={title} delay={i * 70} className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-brand-500 shadow-sm ring-1 ring-ink-200/70">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-accent-400 ring-1 ring-white/10">
                   <Icon className="size-5" />
                 </span>
                 <div>
-                  <p className="font-semibold text-ink-950">{title}</p>
-                  <p className="mt-0.5 text-ink-500">{text}</p>
+                  <p className="font-semibold text-white">{title}</p>
+                  <p className="mt-0.5 text-ink-400">{text}</p>
                 </div>
               </Reveal>
             ))}

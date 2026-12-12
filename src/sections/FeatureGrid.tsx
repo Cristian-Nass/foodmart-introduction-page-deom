@@ -31,7 +31,7 @@ const features = [
 
 export function FeatureGrid() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="bg-cream-100 py-24 sm:py-32">
       <Container>
         <SectionHeading
           eyebrow="Features"
@@ -44,9 +44,9 @@ export function FeatureGrid() {
             <Reveal
               key={title}
               delay={(i % 4) * 70}
-              className="group rounded-2xl bg-white p-6 ring-1 ring-ink-200/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgb(13_15_20/0.18)] hover:ring-brand-200"
+              className="group rounded-2xl bg-white p-6 ring-1 ring-ink-200/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgb(13_15_20/0.18)] hover:ring-accent-200"
             >
-              <Icon className="size-6 text-brand-500 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.75} />
+              <Icon className="size-6 text-accent-500 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.75} />
               <h3 className="mt-5 font-semibold text-ink-950">{title}</h3>
               <p className="mt-1.5 text-[15px] leading-relaxed text-ink-500">{text}</p>
             </Reveal>

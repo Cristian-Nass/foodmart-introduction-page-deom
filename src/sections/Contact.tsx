@@ -42,9 +42,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative scroll-mt-8 overflow-hidden bg-ink-950 py-24 sm:py-32">
-      <div className="bg-dots-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_left,black,transparent_70%)]" />
-      <div className="pointer-events-none absolute -bottom-40 -left-40 size-[560px] rounded-full bg-brand-600/30 blur-3xl" />
+    <section id="contact" className="relative scroll-mt-8 bg-[#111a0c] py-24 sm:py-32">
 
       <Container className="relative grid gap-16 lg:grid-cols-2 lg:gap-20">
         <div>
@@ -57,7 +55,7 @@ export function Contact() {
 
           <div className="mt-12 space-y-4">
             {strengths.map(({ icon: Icon, title, text }, i) => (
-              <Reveal key={title} delay={i * 90} className="flex gap-5 rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10">
+              <Reveal key={title} delay={i * 90} className="flex gap-5 rounded-2xl bg-white/[0.05] p-5 ring-1 ring-white/10">
                 <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-500/15 text-brand-400 ring-1 ring-brand-500/30">
                   <Icon className="size-5" />
                 </span>
@@ -73,7 +71,7 @@ export function Contact() {
         <Reveal delay={120} className="rounded-3xl bg-white p-7 shadow-2xl sm:p-10">
           {status === 'sent' ? (
             <div className="flex h-full min-h-[440px] flex-col items-center justify-center text-center" role="status">
-              <span className="grid size-16 place-items-center rounded-full bg-herb-100 text-herb-600">
+              <span className="grid size-16 place-items-center rounded-full bg-brand-100 text-brand-600">
                 <CheckCircle2 className="size-8" />
               </span>
               <h3 className="mt-6 font-display text-2xl font-bold text-ink-950">Message received!</h3>
@@ -111,7 +109,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 py-4 font-semibold text-white shadow-[0_8px_24px_-8px_rgb(242_85_44/0.6)] transition-all hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-70"
+                className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-500 py-4 font-semibold text-white shadow-[0_8px_24px_-8px_rgb(242_85_44/0.6)] transition-all hover:bg-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 disabled:opacity-70"
               >
                 {status === 'sending' ? (
                   <>
@@ -134,7 +132,7 @@ export function Contact() {
 function inputClass(error?: string) {
   return cn(
     'w-full rounded-xl bg-cream-50 px-4 py-3 text-ink-950 ring-1 transition-shadow outline-none placeholder:text-ink-400 focus:bg-white focus:ring-2',
-    error ? 'ring-brand-500 focus:ring-brand-500' : 'ring-ink-200 focus:ring-brand-400',
+    error ? 'ring-accent-500 focus:ring-accent-500' : 'ring-ink-200 focus:ring-accent-400',
   )
 }
 
@@ -158,7 +156,7 @@ function Field({
         {optional && <span className="text-xs font-normal text-ink-400">Optional</span>}
       </span>
       {children}
-      {error && <span className="mt-1.5 block text-sm text-brand-600">{error}</span>}
+      {error && <span className="mt-1.5 block text-sm text-accent-600">{error}</span>}
     </label>
   )
 }

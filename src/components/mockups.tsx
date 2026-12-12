@@ -16,28 +16,21 @@ import {
 import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
 
-/** A plate drawn with gradients, used as menu imagery. */
+/** A plate drawn with flat circles, used as menu imagery. */
 function Dish({ hue, className }: { hue: 'tomato' | 'herb' | 'saffron' | 'berry'; className?: string }) {
-  const palettes = {
+  const [light, base, topping] = {
     tomato: ['#ff8a5c', '#e2421b', '#ffd2a8'],
     herb: ['#8fd694', '#2f9e5b', '#f5f1c5'],
     saffron: ['#ffd66b', '#f29a1f', '#fff1cf'],
     berry: ['#f59ab5', '#c2366a', '#ffe0ea'],
   }[hue]
+  const dot = 'absolute rounded-full'
   return (
-    <div
-      className={cn('relative overflow-hidden rounded-full shadow-inner', className)}
-      style={{ background: `radial-gradient(circle at 50% 50%, #fff 0 54%, #f1ece6 55% 62%, #fff 63%)` }}
-    >
-      <div
-        className="absolute inset-[22%] rounded-full"
-        style={{
-          background: `radial-gradient(circle at 35% 35%, ${palettes[2]} 0 18%, transparent 19%),
-                       radial-gradient(circle at 65% 60%, ${palettes[0]} 0 22%, transparent 23%),
-                       radial-gradient(circle at 40% 68%, ${palettes[1]} 0 14%, transparent 15%),
-                       radial-gradient(circle at 50% 50%, ${palettes[1]}, ${palettes[0]})`,
-        }}
-      />
+    <div className={cn('relative rounded-full bg-white ring-[3px] ring-[#f1ece6] ring-inset', className)}>
+      <div className="absolute inset-[22%] overflow-hidden rounded-full" style={{ backgroundColor: base }}>
+        <span className={cn(dot, 'top-[40%] left-[42%] size-[46%]')} style={{ backgroundColor: light }} />
+        <span className={cn(dot, 'top-[16%] left-[16%] size-[36%]')} style={{ backgroundColor: topping }} />
+      </div>
     </div>
   )
 }
@@ -80,10 +73,10 @@ export function OrderingScreen() {
         </div>
       </div>
 
-      <div className="mx-5 mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 p-4 text-white">
-        <p className="text-[10px] font-semibold tracking-wider text-brand-100 uppercase">Weekend offer</p>
+      <div className="mx-5 mt-4 overflow-hidden rounded-2xl bg-accent-500 p-4 text-white">
+        <p className="text-[10px] font-semibold tracking-wider text-accent-100 uppercase">Weekend offer</p>
         <p className="mt-1 font-display text-lg leading-tight font-bold">20% off every pizza</p>
-        <p className="mt-1 text-[10px] text-brand-100">Valid until Sunday</p>
+        <p className="mt-1 text-[10px] text-accent-100">Valid until Sunday</p>
       </div>
 
       <div className="mx-5 mt-4 flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-[11px] text-ink-400 ring-1 ring-ink-100">
@@ -108,7 +101,7 @@ export function OrderingScreen() {
                   <span
                     className={cn(
                       'rounded px-1 py-px text-[8px] font-bold uppercase',
-                      item.tag === 'Vegan' ? 'bg-herb-100 text-herb-600' : 'bg-brand-50 text-brand-600',
+                      item.tag === 'Vegan' ? 'bg-brand-100 text-brand-600' : 'bg-accent-50 text-accent-600',
                     )}
                   >
                     {item.tag}
@@ -122,7 +115,7 @@ export function OrderingScreen() {
               <div className="flex items-center gap-1.5 rounded-full bg-cream-100 p-0.5 text-[10px] font-bold">
                 <span className="grid size-5 place-items-center rounded-full bg-white"><Minus className="size-2.5" /></span>
                 2
-                <span className="grid size-5 place-items-center rounded-full bg-brand-500 text-white"><Plus className="size-2.5" /></span>
+                <span className="grid size-5 place-items-center rounded-full bg-accent-500 text-white"><Plus className="size-2.5" /></span>
               </div>
             ) : (
               <span className="grid size-6 place-items-center rounded-full bg-ink-950 text-white"><Plus className="size-3" /></span>
@@ -157,8 +150,7 @@ export function NotificationScreen() {
   ]
   return (
     <div
-      className="flex h-full flex-col items-center px-3 pt-14"
-      style={{ background: 'radial-gradient(120% 80% at 50% 0%, #ff8a5c 0%, #b73113 45%, #20242f 100%)' }}
+      className="flex h-full flex-col items-center bg-[#ff9d47] px-3 pt-14"
     >
       <p className="text-xs font-medium text-white/70">Friday, 12 December</p>
       <p className="font-display text-6xl font-semibold text-white">18:42</p>
@@ -170,7 +162,7 @@ export function NotificationScreen() {
             style={{ opacity: 1 - i * 0.12, transform: `scale(${1 - i * 0.025})` }}
           >
             <div className="flex items-center gap-2">
-              <span className="grid size-6 place-items-center rounded-md bg-brand-500 text-white">{n.icon}</span>
+              <span className="grid size-6 place-items-center rounded-md bg-accent-500 text-white">{n.icon}</span>
               <span className="text-[10px] font-semibold text-ink-700 uppercase">FoodMart</span>
               <span className="ml-auto text-[10px] text-ink-400">{n.time}</span>
             </div>
@@ -232,7 +224,7 @@ export function BrowserMockup({ className }: { className?: string }) {
             <span className="flex-1 rounded-md bg-ink-950 py-1 text-center text-white">Delivery</span>
             <span className="flex-1 py-1 text-center text-ink-500">Pick-up</span>
           </div>
-          <div className="mt-4 rounded-lg bg-brand-500 py-2 text-center text-[11px] font-semibold text-white">Pay 389 kr</div>
+          <div className="mt-4 rounded-lg bg-accent-500 py-2 text-center text-[11px] font-semibold text-white">Pay 389 kr</div>
         </div>
       </div>
     </div>

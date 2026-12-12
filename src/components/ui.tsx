@@ -96,7 +96,7 @@ type ButtonProps = {
 export function Button({ href, children, variant = 'primary', className }: ButtonProps) {
   const styles = {
     primary:
-      'bg-brand-500 text-white shadow-[0_8px_24px_-8px_rgb(242_85_44/0.6)] hover:bg-brand-600 hover:shadow-[0_12px_28px_-8px_rgb(242_85_44/0.7)]',
+      'bg-accent-500 text-white shadow-[0_8px_24px_-8px_rgb(242_85_44/0.6)] hover:bg-accent-600 hover:shadow-[0_12px_28px_-8px_rgb(242_85_44/0.7)]',
     secondary: 'bg-white text-ink-900 ring-1 ring-ink-200 hover:ring-ink-400 hover:bg-cream-50',
     dark: 'bg-ink-950 text-white hover:bg-ink-800',
     'ghost-light': 'bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15',
@@ -106,7 +106,7 @@ export function Button({ href, children, variant = 'primary', className }: Butto
     <a
       href={href}
       className={cn(
-        'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 active:scale-[0.98]',
+        'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 active:scale-[0.98]',
         styles,
         className,
       )}

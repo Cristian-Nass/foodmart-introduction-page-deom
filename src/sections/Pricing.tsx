@@ -103,12 +103,12 @@ export function Pricing() {
                 className={cn(
                   'relative flex flex-col rounded-3xl p-7',
                   plan.highlight
-                    ? 'bg-ink-950 text-white shadow-[0_30px_60px_-20px_rgb(13_15_20/0.5)] xl:-my-4 xl:py-11'
+                    ? 'bg-[#111a0c] text-white shadow-[0_30px_60px_-20px_rgb(17_26_12/0.5)] xl:-my-4 xl:py-11'
                     : 'bg-white ring-1 ring-ink-200',
                 )}
               >
                 {plan.highlight && (
-                  <span className="absolute -top-3.5 left-7 inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-brand-500/30">
+                  <span className="absolute -top-3.5 left-7 inline-flex items-center gap-1.5 rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-accent-500/30">
                     <Sparkles className="size-3.5" /> Most popular
                   </span>
                 )}
@@ -144,7 +144,7 @@ export function Pricing() {
                   href="#contact"
                   className={cn(
                     'group mt-7 inline-flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition-colors',
-                    plan.highlight ? 'bg-brand-500 text-white hover:bg-brand-600' : 'bg-cream-100 text-ink-950 hover:bg-cream-200',
+                    plan.highlight ? 'bg-accent-500 text-white hover:bg-accent-600' : 'bg-cream-100 text-ink-950 hover:bg-cream-200',
                   )}
                 >
                   Choose {plan.name}
@@ -153,12 +153,12 @@ export function Pricing() {
 
                 <div className={cn('mt-7 border-t pt-6', plan.highlight ? 'border-white/10' : 'border-ink-100')}>
                   {plan.lead && (
-                    <p className={cn('mb-3 text-sm font-semibold', plan.highlight ? 'text-brand-400' : 'text-brand-600')}>{plan.lead}</p>
+                    <p className={cn('mb-3 text-sm font-semibold', plan.highlight ? 'text-accent-400' : 'text-brand-600')}>{plan.lead}</p>
                   )}
                   <ul className="space-y-3 text-sm">
                     {plan.includes.map((f) => (
                       <li key={f} className="flex gap-3">
-                        <Check className={cn('mt-0.5 size-4 shrink-0', plan.highlight ? 'text-brand-400' : 'text-herb-500')} strokeWidth={2.5} />
+                        <Check className={cn('mt-0.5 size-4 shrink-0', plan.highlight ? 'text-brand-400' : 'text-brand-500')} strokeWidth={2.5} />
                         <span className={plan.highlight ? 'text-ink-200' : 'text-ink-700'}>{f}</span>
                       </li>
                     ))}
