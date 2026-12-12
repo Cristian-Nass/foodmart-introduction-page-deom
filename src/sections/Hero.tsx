@@ -1,14 +1,12 @@
-import { ArrowRight, BellRing, Check, Printer, TrendingUp } from 'lucide-react'
-import { OrderingScreen, PhoneFrame } from '../components/mockups'
+import { ArrowRight, Check } from 'lucide-react'
+import { StorefrontMockup } from '../components/StorefrontMockup'
 import { Button, Container } from '../components/ui'
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* backdrop */}
-
-      <Container className="relative grid items-center gap-16 pt-16 pb-24 sm:pt-24 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-28 lg:pb-32">
-        <div>
+      <Container className="relative pt-16 pb-24 sm:pt-24 lg:pt-28 lg:pb-32">
+        <div className="mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/80 py-1 pr-4 pl-1 text-sm text-ink-700 shadow-sm ring-1 ring-ink-200 backdrop-blur">
             <span className="rounded-full bg-ink-950 px-2.5 py-0.5 text-xs font-semibold text-white">netMart</span>
             Online ordering, built for restaurants
@@ -22,15 +20,15 @@ export function Hero() {
                 <path d="M3 14 Q 60 2 100 10 T 197 7" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity=".35" />
               </svg>
             </span>{' '}
-            your restaurant.
+            <span className="text-brand-500">your restaurant.</span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-ink-500 sm:text-xl">
+          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-ink-500 sm:text-xl">
             FoodMart gives you your own ordering website and native apps, with payments, kitchen printing and analytics built in.
             It's flexible and simple for you and for your customers.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Button href="#pricing">
               Get started
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -39,59 +37,22 @@ export function Hero() {
               Discover more
             </Button>
           </div>
-
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-700">
-            {['Plans from $25 / month', 'Commission-based option', 'Android, iPhone & web'].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <span className="grid size-5 place-items-center rounded-full bg-brand-100 text-brand-600">
-                  <Check className="size-3" strokeWidth={3} />
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
         </div>
 
-        {/* visual */}
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="absolute inset-x-6 top-10 bottom-0 rounded-[3rem] bg-brand-500 lg:inset-x-12" />
+        <div className="mt-20 sm:mt-24">
+          <StorefrontMockup />
+        </div>
 
-          <PhoneFrame className="relative mx-auto h-[600px] w-[300px]">
-            <OrderingScreen />
-          </PhoneFrame>
-
-          <div className="animate-float absolute top-[330px] -left-2 hidden w-48 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-ink-100 sm:block lg:-left-10">
-            <div className="flex items-center gap-2 text-xs font-medium text-ink-500">
-              <TrendingUp className="size-4 text-brand-500" /> Online revenue
-            </div>
-            <p className="mt-1 font-display text-2xl font-bold text-ink-950">+38%</p>
-            <div className="mt-3 flex h-10 items-end gap-1">
-              {[30, 42, 38, 55, 50, 68, 74, 90].map((h, i) => (
-                <span
-                  key={i}
-                  className={i === 7 ? 'flex-1 rounded-sm bg-accent-500' : 'flex-1 rounded-sm bg-brand-100'}
-                  style={{ height: `${h}%` }}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="animate-float-slow absolute right-0 bottom-28 hidden w-60 rounded-2xl bg-white p-3.5 shadow-xl ring-1 ring-ink-100 sm:block lg:-right-4">
-            <div className="flex items-center gap-3">
-              <span className="grid size-9 place-items-center rounded-xl bg-ink-950 text-white">
-                <Printer className="size-4" />
+        <ul className="mt-16 flex flex-wrap justify-center gap-3 sm:mt-24">
+          {['Plans from $25 / month', 'Commission-based option', 'Android, iPhone & web'].map((t) => (
+            <li key={t} className="flex items-center gap-2.5 rounded-full bg-white py-2 pr-5 pl-2 text-sm font-medium text-ink-800 shadow-sm ring-1 ring-ink-100 sm:text-base">
+              <span className="grid size-6 place-items-center rounded-full bg-brand-500 text-white">
+                <Check className="size-3.5" strokeWidth={3} />
               </span>
-              <div>
-                <p className="text-sm font-semibold text-ink-950">Order #1042</p>
-                <p className="text-xs text-ink-500">Sent to kitchen printer</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="animate-float absolute -right-2 top-4 hidden items-center gap-2 rounded-full bg-ink-950 px-4 py-2.5 text-sm font-medium text-white shadow-xl md:flex lg:right-2">
-            <BellRing className="size-4 text-accent-400" /> New order · 258 kr
-          </div>
-        </div>
+              {t}
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   )
